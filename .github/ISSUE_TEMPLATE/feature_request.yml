@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement for maintainers
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Maintainer problem
+      description: What maintainer workflow would this improve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What should Maintainer Deck do?
+    validations:
+      required: true

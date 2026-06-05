@@ -1,0 +1,42 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: python -m pip install -e .
+      - name: Run tests
+        run: python -m unittest discover -s tests
+      - name: Scan repository readiness
+        run: python -m maintainer_deck scan .
+      - name: Check evidence map
+        run: python -m maintainer_deck evidence . --fail-on-gaps
+      - name: Check public claims
+        run: python -m maintainer_deck claims . --fail-on-findings
+      - name: Check publish readiness
+        run: python -m maintainer_deck publish-check .
+      - name: Check for obvious secrets
+        run: python -m maintainer_deck secrets . --fail-on-findings

@@ -1,0 +1,26 @@
+name: Maintainer workflow gap
+description: Suggest a checklist, evidence, or claim-safety improvement
+title: "[Workflow]: "
+labels: ["maintainer-workflow"]
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow
+      description: Which maintainer workflow is painful or unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current workaround
+      description: How do maintainers handle this today?
+    validations:
+      required: false
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Suggested output
+      description: What check, template, or report section would help?
+    validations:
+      required: true

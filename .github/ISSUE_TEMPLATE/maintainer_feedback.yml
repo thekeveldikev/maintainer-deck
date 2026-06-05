@@ -1,0 +1,46 @@
+name: Maintainer feedback
+description: Share feedback after trying Maintainer Deck on an open source repository
+title: "[Feedback]: "
+labels: ["feedback", "maintainer-workflow"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying Maintainer Deck. Please do not include API keys, tokens, private repository contents, exploit details, screenshots with private data, or local filesystem paths.
+  - type: input
+    id: repository
+    attributes:
+      label: Public repository tested
+      description: Optional public repository URL or project type. Leave blank if sharing it would reveal private information.
+      placeholder: https://github.com/example/project
+    validations:
+      required: false
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Maintainer workflow
+      description: Which maintainer workflow were you reviewing?
+      placeholder: Security intake, issue triage, PR review, release prep, contributor onboarding, public claims, or another workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: useful
+    attributes:
+      label: What was useful?
+      description: Name one recommendation, command, report section, or evidence item that helped.
+    validations:
+      required: true
+  - type: textarea
+    id: confusing
+    attributes:
+      label: What was confusing or missing?
+      description: Name one thing that was unclear, too generic, too strict, or missing.
+    validations:
+      required: true
+  - type: textarea
+    id: claims
+    attributes:
+      label: Public-claim safety
+      description: Did the evidence or claims guidance help avoid wording that would overstate adoption, audit status, criticality, or security?
+    validations:
+      required: false
