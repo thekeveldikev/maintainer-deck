@@ -1,7 +1,8 @@
 # Roadmap
 
-Maintainer Deck is intentionally small at the start. The goal is to earn trust
-by doing a few maintainer workflows clearly and safely.
+Maintainer Deck starts narrow on purpose: local checks, clear reports, and
+safer public wording. New features should come from maintainer problems we can
+describe plainly, not from adding process for its own sake.
 
 ## v0.1.0 - Local Readiness MVP
 
@@ -17,13 +18,14 @@ by doing a few maintainer workflows clearly and safely.
 - Create a lean starter template set without overwriting files by default.
 - Provide tests and GitHub Actions for the project itself.
 
-## v0.1.x - Real Maintainer Feedback
+## v0.1.x - Listen to Maintainers
 
-- Ask a small group of maintainers for specific workflow feedback after the
-  repository is public.
-- Track only feedback that points to a real maintainer task, confusion, or gap.
-- Turn repeated feedback into issues before adding new documents or automation.
-- Do not use stars, forks, or vague praise as proof of adoption.
+- Share the project with maintainers who handle triage, releases,
+  documentation, security intake, or contributor onboarding.
+- Ask what felt useful, confusing, missing, or heavier than it needed to be.
+- Turn repeated feedback into issues with concrete examples.
+- Keep the project useful for quiet repositories too; stars and forks are
+  context, not proof.
 
 ## v0.2.0 - Better Guidance
 
